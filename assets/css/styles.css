@@ -1,0 +1,70 @@
+[ng-cloak], .ng-cloak {
+  display: none !important;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.stat-card {
+  border: 0;
+  box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.book-card {
+  border-left: .35rem solid #adb5bd;
+  transition: opacity .2s ease;
+}
+
+.book-card.is-done {
+  opacity: .75;
+}
+
+.book-card.is-done .book-title {
+  text-decoration: line-through;
+  color: var(--bs-secondary-color);
+}
+
+.avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: .25rem;
+  vertical-align: -.15em;
+  transition: background-color .2s ease;
+}
+
+.stars {
+  color: #f0ad00;
+  letter-spacing: .05em;
+}
+
+.percent {
+  min-width: 2.75rem;
+  text-align: right;
+}
+
+.preview-sticky {
+  top: 1.5rem;
+  z-index: 1;
+}
+
+.toast-area {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1080;
+  max-width: min(26rem, calc(100vw - 2rem));
+}

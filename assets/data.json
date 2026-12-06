@@ -1,0 +1,10 @@
+[
+  { "id": 1, "title": "Az ajtó", "author": "Szabó Magda", "genreId": "novel", "pages": 280, "pagesRead": 280, "rating": 5 },
+  { "id": 2, "title": "Alapítvány", "author": "Isaac Asimov", "genreId": "scifi", "pages": 304, "pagesRead": 120, "rating": 4 },
+  { "id": 3, "title": "A hobbit", "author": "J. R. R. Tolkien", "genreId": "fantasy", "pages": 336, "pagesRead": 0, "rating": 0 },
+  { "id": 4, "title": "A Pál utcai fiúk", "author": "Molnár Ferenc", "genreId": "novel", "pages": 224, "pagesRead": 224, "rating": 5 },
+  { "id": 5, "title": "Dűne", "author": "Frank Herbert", "genreId": "scifi", "pages": 712, "pagesRead": 260, "rating": 0 },
+  { "id": 6, "title": "Gyilkosság az Orient expresszen", "author": "Agatha Christie", "genreId": "crime", "pages": 256, "pagesRead": 0, "rating": 0 },
+  { "id": 7, "title": "Összegyűjtött versek", "author": "József Attila", "genreId": "poetry", "pages": 480, "pagesRead": 95, "rating": 4 },
+  { "id": 8, "title": "Tiszta kód", "author": "Robert C. Martin", "genreId": "nonfiction", "pages": 464, "pagesRead": 0, "rating": 0 }
+]

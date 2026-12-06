@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "none",
+    "outFile": "dist/app-bundle.js",
+    "lib": ["ES2018", "DOM"],
+    "types": ["angular", "angular-route"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noImplicitReturns": true,
+    "sourceMap": true
+  },
+  "files": [
+    "src/models/book.ts",
+    "src/logic/calc.ts",
+    "src/logic/validation.ts",
+    "src/logic/filtering.ts",
+    "src/data/seed.ts",
+    "src/services/notify.service.ts",
+    "src/services/book-store.service.ts",
+    "src/controllers/nav.controller.ts",
+    "src/controllers/list.controller.ts",
+    "src/controllers/form.controller.ts",
+    "src/controllers/stats.controller.ts",
+    "src/app.ts"
+  ]
+}

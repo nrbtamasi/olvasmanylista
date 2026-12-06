@@ -1,0 +1,144 @@
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-body-secondary small">Könyvek</div>
+        <div class="fs-3 fw-semibold">{{ vm.totals.count }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-body-secondary small">Kiolvasva</div>
+        <div class="fs-3 fw-semibold text-success">{{ vm.totals.finished }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-body-secondary small">Olvasott oldalak</div>
+        <div class="fs-3 fw-semibold">{{ vm.totals.readPages }} <span class="fs-6 text-body-secondary">/ {{ vm.totals.totalPages }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card h-100">
+      <div class="card-body">
+        <div class="text-body-secondary small">Összesített haladás</div>
+        <div class="fs-3 fw-semibold">{{ vm.totals.overallPercent }}%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-5">
+        <label for="search" class="form-label small text-body-secondary mb-1">Keresés címre vagy szerzőre</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input id="search" type="search" class="form-control" placeholder="pl. tolkien (Esc: törlés)"
+                 ng-model="vm.query" ng-change="vm.refresh()" ng-keyup="vm.onSearchKey($event)" autocomplete="off">
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="genreFilter" class="form-label small text-body-secondary mb-1">Műfaj</label>
+        <select id="genreFilter" class="form-select" ng-model="vm.genreFilter" ng-change="vm.refresh()"
+                ng-options="g as g.name for g in vm.genres track by g.id">
+          <option value="">Mind</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label for="sortBy" class="form-label small text-body-secondary mb-1">Rendezés</label>
+        <select id="sortBy" class="form-select" ng-model="vm.sortBy" ng-change="vm.refresh()"
+                ng-options="o as o.label for o in vm.sortOptions track by o.key"></select>
+      </div>
+      <div class="col-12 col-md-1 d-grid">
+        <button type="button" class="btn btn-outline-secondary" title="Szűrők törlése"
+                ng-click="vm.clearFilters()" ng-disabled="!vm.isFiltered">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div class="small text-body-secondary mt-2" ng-show="vm.isFiltered">
+      {{ vm.rows.length }} találat a(z) {{ vm.totalCount }} könyv közül
+      <span ng-if="vm.query">· keresett kifejezés: „<strong>{{ vm.query }}</strong>”</span>
+    </div>
+  </div>
+</div>
+
+<!-- Üres állapotok -->
+<div class="card shadow-sm text-center py-5" ng-if="vm.totalCount === 0">
+  <div class="card-body">
+    <i class="bi bi-journal-plus display-5 text-body-secondary"></i>
+    <h2 class="h5 mt-3">Még nincs könyv a listádon</h2>
+    <p class="text-body-secondary">Vegyél fel egyet, és kövesd a haladásodat!</p>
+    <a class="btn btn-primary" href="#!/uj"><i class="bi bi-plus-lg"></i> Új könyv felvétele</a>
+  </div>
+</div>
+
+<div class="card shadow-sm text-center py-4" ng-if="vm.totalCount > 0 && vm.rows.length === 0">
+  <div class="card-body">
+    <i class="bi bi-search display-6 text-body-secondary"></i>
+    <p class="mt-3 mb-3">Nincs a szűrésnek megfelelő könyv.</p>
+    <button type="button" class="btn btn-outline-primary btn-sm" ng-click="vm.clearFilters()">Szűrők törlése</button>
+  </div>
+</div>
+
+<!-- Könyvlista -->
+<div class="row g-3">
+  <div class="col-12 col-lg-6" ng-repeat="row in vm.rows track by row.book.id">
+    <div class="card book-card shadow-sm h-100" ng-class="{ 'is-done': row.isDone }"
+         ng-style="{ 'border-left-color': row.genre.color }">
+      <div class="card-body">
+        <div class="d-flex gap-3">
+          <div class="avatar flex-shrink-0" ng-style="{ 'background-color': row.genre.color }" title="{{ row.book.author }}">
+            {{ row.initials }}
+          </div>
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <h2 class="h6 mb-0 book-title">{{ row.book.title }}</h2>
+              <span class="badge {{ row.badgeClass }}">{{ row.statusLabel }}</span>
+            </div>
+            <div class="text-body-secondary small">
+              {{ row.book.author }} · {{ row.genre.name }}
+              <span class="stars ms-1" title="Értékelés">{{ row.stars }}</span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <div class="progress flex-grow-1" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                   aria-valuenow="{{ row.percent }}" style="height: .6rem">
+                <div class="progress-bar {{ row.barClass }}" ng-style="{ width: row.percent + '%' }"></div>
+              </div>
+              <span class="small fw-semibold percent">{{ row.percent }}%</span>
+            </div>
+            <div class="small text-body-secondary">{{ row.book.pagesRead }} / {{ row.book.pages }} oldal</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent d-flex flex-wrap gap-1">
+        <button type="button" class="btn btn-sm btn-outline-secondary" ng-click="vm.addPages(row, -10)"
+                ng-disabled="row.book.pagesRead === 0">−10</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" ng-click="vm.addPages(row, 10)"
+                ng-disabled="row.isDone">+10</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" ng-click="vm.addPages(row, 50)"
+                ng-disabled="row.isDone">+50</button>
+        <button type="button" class="btn btn-sm" ng-class="row.isDone ? 'btn-outline-warning' : 'btn-outline-success'"
+                ng-click="vm.toggleDone(row)">
+          <i class="bi" ng-class="row.isDone ? 'bi-arrow-counterclockwise' : 'bi-check-lg'"></i>
+          {{ row.isDone ? 'Újrakezdés' : 'Kész' }}
+        </button>
+        <span class="ms-auto"></span>
+        <a class="btn btn-sm btn-outline-secondary" href="#!/szerkeszt/{{ row.book.id }}" title="Szerkesztés">
+          <i class="bi bi-pencil"></i>
+        </a>
+        <button type="button" class="btn btn-sm btn-outline-danger" ng-click="vm.remove(row)" title="Törlés">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
